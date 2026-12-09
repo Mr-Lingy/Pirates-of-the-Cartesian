@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teacher Decoder</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html">Pirates of the Cartesian</a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Teacher tools</div>
+    <h1>Decoder</h1>
+    <p class="lede">Enter a student&rsquo;s log code to see their eight questions, the answers and the full working, plus how each mission went: shots used, whether they needed a new version, and any signs that shots were burned to see the answer. A plain mission code works too, once you pick the module.</p>
+  </section>
+
+  <div class="stack">
+    <div class="panel">
+      <form class="start" id="lookup">
+        <div class="field" style="flex:1 1 320px;max-width:420px">
+          <label for="code">Mission code or log code</label>
+          <input id="code" type="text" autocomplete="off" spellcheck="false" placeholder="K7P2  or  a full log code" style="text-transform:uppercase;letter-spacing:.06em">
+        </div>
+        <div class="field" style="flex:0 1 260px"><label for="mod">Module (for a plain mission code)</label>
+          <select id="mod" style="width:100%;font:600 16px var(--f-body);padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);min-height:52px"><option value="CRD">2.1-2.2 Targeting coordinates</option><option value="GRD">2.3 Laser alignment (gradient)</option><option value="INT">2.4 Crossing the axes (intercepts)</option><option value="PAT">2.5-2.6 Convoy patterns (y = mx + c)</option><option value="TRN">2.7 Decoding the signal (transposing)</option><option value="MID">2.8 Meeting point (midpoints)</option><option value="DST">2.9 Range finder (distance)</option></select></div>
+        <button class="btn primary" type="submit">Decode</button>
+      </form>
+      <div id="out" style="margin-top:18px" aria-live="polite"></div>
+    </div>
+
+    <div class="paper">
+      <h3>About the log code</h3>
+      <p>Mission codes are assigned at random when a student begins, so neighbours get different questions. The log code is scrambled, so students cannot read their results from it. It records, for each mission: the shots used, whether the student ran out of shots, the result of the new version they were offered, and whether all three shots were spent in under a minute (a sign of failing on purpose to see the answer). It also counts how many extra sets the student started.</p>
+      <p style="margin-top:8px">After three misses a student sees a worked example with different numbers and is offered a new version of the mission (full credit). The original answer is never shown after a miss. The log code is a convenience for marking, not a security feature: your check is the working on paper, which should match the question for that code.</p>
+    </div>
+  </div>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/gradient-core.js"></script>
+<script src="assets/coordinates-core.js"></script>
+<script src="assets/patterns-core.js"></script>
+<script src="assets/intercepts-core.js"></script>
+<script src="assets/transposing-core.js"></script>
+<script src="assets/midpoints-core.js"></script>
+<script src="assets/distance-core.js"></script>
+<script>
+(function () {
+  'use strict';
+  const P = window.POTC, $ = (id) => document.getElementById(id);
+  P.initTheme($('theme'));
+  const MODS = { GRD: { name: 'Laser alignment (gradient)', core: P.gradient }, CRD: { name: 'Targeting coordinates', core: P.coordinates }, PAT: { name: 'Convoy patterns (y = mx + c)', core: P.patterns }, INT: { name: 'Crossing the axes (intercepts)', core: P.intercepts }, TRN: { name: 'Decoding the signal (transposing)', core: P.transposing }, MID: { name: 'Meeting point (midpoints)', core: P.midpoints }, DST: { name: 'Range finder (distance)', core: P.distance } };
+  const esc = P.esc;
+
+  const hitTxt = (n) => `Hit on shot ${n}`;
+  function resultCell(it) {
+    if (!it) return '';
+    let h = it.m === 0 ? '<span class="muted">Not finished</span>' : it.m === 4 ? '<span class="badge missed">\u2715 Out of shots</span>' : `<span class="badge hit">\u2713 ${hitTxt(it.m)}</span>`;
+    if (it.f) h += '<br><span class="badge missed">\u26A0 3 shots in under a minute</span>';
+    if (it.m === 4) h += '<br>' + (it.r === 0 ? '<span class="muted">New version not attempted</span>' : it.r === 4 ? '<span class="badge missed">\u2715 New version missed</span>' : `<span class="badge hit">\u2713 New version: ${hitTxt(it.r).toLowerCase()}</span>`);
+    return h;
+  }
+  function render(prefix, seed, log) {
+    const M = MODS[prefix];
+    const qs = M.core.generate(seed);
+    let head = `<h2 style="margin-bottom:6px">${esc(M.name)} &middot; code ${esc(seed)}</h2>`;
+    if (log) {
+      head += log.valid
+        ? '<p><span class="badge hit">\u2713 Log code checks out</span></p>'
+        : '<p><span class="badge missed">\u2715 Check characters don\u2019t match. The code may have been mistyped or changed, so the results below may be wrong.</span></p>';
+      if (log.valid) {
+        const out = log.items.filter((x) => x.m === 4).length, fast = log.items.filter((x) => x.f).length, rtHit = log.items.filter((x) => x.m === 4 && x.r >= 1 && x.r <= 3).length;
+        const bits = [`${out} mission${out === 1 ? '' : 's'} out of shots`, `${rtHit} recovered on a new version`, `${fast} failed in under a minute`];
+        head += `<p>${bits.join(' \u00B7 ')}</p>`;
+        if (fast >= 3) head += '<p><span class="badge missed">\u26A0 Pattern</span> Several missions were failed very quickly. Check the working on paper matches these questions, and ask the student to talk you through one.</p>';
+        if (log.sets > 0) head += `<p><span class="badge missed">\u26A0 ${log.sets} earlier set${log.sets === 1 ? '' : 's'} started</span> This student began a new set of missions ${log.sets} time${log.sets === 1 ? '' : 's'} on this device. Only the latest set is in this code.</p>`;
+      }
+    }
+    const rows = qs.map((q, i) => {
+      const it = log && log.valid ? log.items[i] : null;
+      const x = M.core.describe(q);
+      let extra = '';
+      if (it && it.m === 4) {
+        const rq = P.variant(M.core, seed, i, 'R', [P.variant(M.core, seed, i, 'T')]);
+        const rx = M.core.describe(rq);
+        extra = `<tr><td></td><td colspan="${it ? 5 : 4}" class="muted"><b>New version offered:</b> <span class="mono">${rx.given}</span> &rarr; <b class="mono">${rx.answer}</b></td></tr>`;
+      }
+      return `<tr><td>${q.n}</td><td><b>${q.title}</b><br><span class="muted">${q.cat} \u00B7 ${x.how}</span></td>` +
+        `<td class="mono" style="white-space:nowrap">${x.given}</td><td class="mono" style="white-space:nowrap"><b>${x.answer}</b></td>` +
+        (log ? `<td>${resultCell(it)}</td>` : '') +
+        `<td class="mono wk" style="font-size:14px">${q.solution.map((l) => `<div>${l}</div>`).join('')}</td></tr>` + extra;
+    }).join('');
+    $('out').innerHTML = head + `<div class="table-wrap"><table><thead><tr><th>#</th><th>Mission</th><th>Given</th><th>Answer</th>${log ? '<th>Result</th>' : ''}<th>Working</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  $('lookup').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const raw = $('code').value.trim();
+    if (!raw) return;
+    const log = P.parseLog(raw);
+    if (log && MODS[log.prefix]) { render(log.prefix, log.seed, log); return; }
+    const seed = P.cleanSeed(raw);
+    if (seed.length >= 3) render($('mod').value, seed, null);
+    else $('out').innerHTML = '<p class="muted">Enter a mission code (3 to 8 letters or numbers) or a full log code.</p>';
+  });
+
+})();
+</script>
+</body>
+</html>

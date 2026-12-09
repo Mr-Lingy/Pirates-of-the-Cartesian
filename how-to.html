@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Use This Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  /* the page of working: ruled paper with a hand in blue-black ink */
+  :root { --paper: #fffef7; --paper-line: #bcd3e6; --pen: #1b3a8c; --margin-line: #e2a3a3; --f-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --paper: #10252f; --paper-line: #21505f; --pen: #a9c8ff; --margin-line: #7a3f3f; }
+  }
+  :root[data-theme="dark"] { --paper: #10252f; --paper-line: #21505f; --pen: #a9c8ff; --margin-line: #7a3f3f; }
+
+  .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 14px 18px 18px 18px; position: relative; max-width: 640px; }
+  .sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 132px; width: 2px; background: var(--margin-line); }
+  .sheet .row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 36px; min-height: 40px; align-items: end; border-bottom: 1px solid var(--paper-line); padding-bottom: 2px; }
+  .sheet .row.gap { min-height: 24px; }
+  .sheet .lab { font: 700 11.5px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; }
+  .sheet .hand { font: 500 26px/1.15 var(--f-hand); color: var(--pen); padding-bottom: 3px; overflow-wrap: anywhere; }
+  .sheet .hand.head { font-size: 22px; }
+  .sheet .hand.title { font-weight: 700; font-size: 28px; }
+  .sheet .boxed { display: inline-block; border: 2px solid var(--pen); padding: 0 10px; border-radius: 3px; }
+  .sheet .frac { font-size: .9em; }
+  .sheet .fix .hand { color: var(--laser); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .tabs button { appearance: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px var(--f-body); padding: 9px 14px; border-radius: 999px; cursor: pointer; min-height: 40px; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .legend { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .legend li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 10px; }
+  .legend .k { font: 700 13px var(--f-body); letter-spacing: .12em; text-transform: uppercase; }
+  .sessions { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+  .sessions li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .sessions .n { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 600 15px var(--f-mono); }
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .do, .dont { border: 1.5px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .do h3 { color: var(--hit); } .dont h3 { color: var(--miss); }
+  .do ul, .dont ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  .tickbox { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .tickbox label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .tickbox input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  @media (max-width: 820px) {
+    .cols, .split { grid-template-columns: minmax(0, 1fr); }
+    .sheet { padding-left: 12px; padding-right: 12px; }
+    .sheet::before { left: 96px; }
+    .sheet .row { grid-template-columns: 74px minmax(0, 1fr); gap: 28px; }
+    .sheet .hand { font-size: 23px; }
+    .legend li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="index.html">All modules</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Read this first</div>
+    <h1>How to use this site</h1>
+    <p class="lede">The screen gives you practice and feedback. Your paper is your evidence. Every module uses the same set-out, so you only have to learn it once.</p>
+  </section>
+
+  <div class="stack">
+    <div class="panel">
+      <h2>Your session</h2>
+      <ol class="sessions">
+        <li><span class="n">1</span><span><b>Set up your page.</b> Name, class, date, module and mission code at the top, as shown below.</span></li>
+        <li><span class="n">2</span><span><b>Read the briefing.</b> Try the practice grid and the warm-up.</span></li>
+        <li><span class="n">3</span><span><b>For each mission, write first.</b> Set out Given, (Method,) Working and Answer on paper.</span></li>
+        <li><span class="n">4</span><span><b>Then fire.</b> Type your answer into the screen. If you miss, read the hint, fix your paper and try again. You get three shots. If you use all three, you will not be shown the answer. Instead you get a worked example with different numbers, and then a new version of the mission to try.</span></li>
+        <li><span class="n">5</span><span><b>Finish and hand in.</b> Copy your log code under your last mission. Your manual does not go home, so hand it to your teacher.</span></li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2>1. Set up your page</h2>
+      <div class="cols">
+        <div class="stack">
+          <p>Start every new page of working like this. Your teacher uses the <b>mission code</b> to look up your exact questions, so it must be correct.</p>
+          <ul class="legend">
+            <li><span class="k">Top line</span><span>Your name, class and the date.</span></li>
+            <li><span class="k">Second line</span><span>The module name and your mission code.</span></li>
+            <li><span class="k">Each mission</span><span>Start a new block with <b>Mission 1</b>, <b>Mission 2</b> and so on, matching the screen.</span></li>
+          </ul>
+        </div>
+        <div class="sheet" aria-label="Example top of a page of working">
+          <div class="row"><span class="lab">Top</span><span class="hand head">Name: Sam Taylor &nbsp; 9B &nbsp; 23/11</span></div>
+          <div class="row"><span class="lab">Module</span><span class="hand title">Laser alignment &middot; K7P2</span></div>
+          <div class="row"><span class="lab">Mission</span><span class="hand">Mission 3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. The set-out: Given, Method, Working, Answer</h2>
+      <p>Every mission is written in the same parts. Put the label in the left margin so your teacher can find each part quickly.</p>
+      <div class="cols" style="margin-top:16px">
+        <div class="stack">
+          <ul class="legend">
+            <li><span class="k">Given</span><span>What you start with. Copy the information from the question, or write the values you read from the grid. Label the points.</span></li>
+            <li><span class="k">Method</span><span>The formula or rule, written in symbols, before you use it.</span></li>
+            <li><span class="k">Working</span><span>Every step on its own line, with the numbers put in. Brackets round negatives. Line up your equals signs.</span></li>
+            <li><span class="k">Answer</span><span>Your final answer, simplified, written as <b>m = &hellip;</b> and boxed. This is what you type into the screen.</span></li>
+          </ul>
+          <p class="muted" style="font-size:15px">A bare answer with no working earns nothing, even if the screen says it is right.</p>
+          <div class="paper" style="margin-top:6px">
+            <h3>Early missions use three lines</h3>
+            <p>When the question gives you the rule and you only have to apply it (reading coordinates, plotting, substituting into an equation), <b>leave out Method</b> and write <b>Given, Working, Answer</b>. Each mission page tells you which to use. As soon as you have to choose or find a rule, Method comes back.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="tabs" role="tablist" aria-label="Example set-outs">
+            <button role="tab" type="button" data-ex="graph" aria-selected="true" id="tab-graph">From a graph</button>
+            <button role="tab" type="button" data-ex="coords" aria-selected="false" id="tab-coords">Coordinates only</button>
+            <button role="tab" type="button" data-ex="flat" aria-selected="false" id="tab-flat">Flat beam</button>
+            <button role="tab" type="button" data-ex="vert" aria-selected="false" id="tab-vert">Vertical beam</button>
+          </div>
+          <div class="sheet" id="ex" role="tabpanel" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Layout rules</h2>
+      <p class="muted" style="margin-bottom:10px">Need squared axes? Print a <a href="grids.html">grid sheet</a>.</p>
+      <div class="split">
+        <div class="do">
+          <h3>Do</h3>
+          <ul>
+            <li>Write your working <b>before</b> you type an answer.</li>
+            <li>Put brackets round negative numbers when you substitute, like <span class="kbd">2 &minus; (&minus;3)</span>.</li>
+            <li>Write one step per line.</li>
+            <li>Draw a fraction bar for fractions. Simplify the final answer.</li>
+            <li>Box your answer.</li>
+            <li>Keep the same order on the top and the bottom of a gradient.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h3>Don&rsquo;t</h3>
+          <ul>
+            <li>Write only the answer.</li>
+            <li>Rub out a wrong line. Cross it out so your teacher can see your thinking.</li>
+            <li>Squeeze two missions into one block.</li>
+            <li>Skip the Method line when the mission is a four-line one, even if you know the formula.</li>
+            <li>Estimate by counting squares and call it your working.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>4. When a shot misses</h2>
+      <div class="cols">
+        <div class="stack">
+          <p>Read the hint, find the slip on your paper, and fix it. After your last shot the screen shows the correct working. If you needed it, <b>correct your paper in a different colour</b> and keep your first attempt visible.</p>
+          <p>Label the fixed version <b>Correction</b> and use the same four lines.</p>
+        </div>
+        <div class="sheet" aria-label="Example of a correction">
+          <div class="row"><span class="lab">Working</span><span class="hand" style="text-decoration:line-through;text-decoration-thickness:2px">run = 2 &minus; 3 = &minus;1</span></div>
+          <div class="row fix"><span class="lab" style="color:var(--laser)">Correction</span><span class="hand">run = 2 &minus; (&minus;3) = 5</span></div>
+          <div class="row fix"><span class="lab"></span><span class="hand">m = &minus;5 &divide; 5 = <span class="boxed">&minus;1</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>5. Finishing and handing in</h2>
+      <div class="cols">
+        <div class="stack">
+          <ol class="sessions">
+            <li><span class="n">1</span><span>Open the <b>Debrief</b> and copy your <b>log code</b>.</span></li>
+            <li><span class="n">2</span><span>Write it under your last mission: <span class="kbd">Log: GRD-K7P2-&hellip;</span></span></li>
+            <li><span class="n">3</span><span>Hand your manual to your teacher at the end of each session. It does not go home.</span></li>
+          </ol>
+          <p class="muted" style="font-size:15px">This site does not send your results to anyone. Your paper and your log code are the record of what you did. The log code is scrambled, and it tells your teacher how each mission went.</p>
+        </div>
+        <div class="sheet" aria-label="Example of the log code written at the end">
+          <div class="row"><span class="lab">Answer</span><span class="hand">m = <span class="boxed">&minus;1</span></span></div>
+          <div class="row gap"><span class="lab"></span><span class="hand"></span></div>
+          <div class="row"><span class="lab">Log</span><span class="hand">GRD-K7P2-EWEB6E-Z7IHI1-I0VWUL-9T</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper">
+      <h3>Check before you hand in</h3>
+      <ul class="tickbox">
+        <li><label><input type="checkbox"> My name, class, date, module and mission code are at the top.</label></li>
+        <li><label><input type="checkbox"> Every mission has the right lines: Given, Working and Answer, plus Method where the module asks for it.</label></li>
+        <li><label><input type="checkbox"> My answers are simplified and boxed.</label></li>
+        <li><label><input type="checkbox"> Corrections are in a different colour.</label></li>
+        <li><label><input type="checkbox"> My log code is written at the end.</label></li>
+        <li><label><input type="checkbox"> If I needed a worked example, I copied it into my workbook, and my new version has its own working.</label></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian &middot; Linear equations</span>
+    <a href="index.html">All modules</a>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  window.POTC.initTheme($('theme'));
+  const fr = (n, d) => '<span class="frac"><span class="num">' + n + '</span><span class="den">' + d + '</span></span>';
+  const head = [['Module', 'Laser alignment &middot; K7P2'], ['Mission', 'Mission 3']];
+  const EX = {
+    graph: [
+      ['Given', 'A(&minus;3, &minus;2), B(3, 2) <small>read from the grid</small>'],
+      ['Method', 'm = rise &divide; run = (y&#8322; &minus; y&#8321;) &divide; (x&#8322; &minus; x&#8321;)'],
+      ['Working', 'rise = 2 &minus; (&minus;2) = 4'],
+      ['', 'run = 3 &minus; (&minus;3) = 6'],
+      ['', 'm = ' + fr(4, 6)],
+      ['Answer', 'm = <span class="boxed">' + fr(2, 3) + '</span>'],
+    ],
+    coords: [
+      ['Given', 'A(&minus;3, 4), B(2, &minus;1)'],
+      ['Method', 'm = rise &divide; run = (y&#8322; &minus; y&#8321;) &divide; (x&#8322; &minus; x&#8321;)'],
+      ['Working', 'rise = (&minus;1) &minus; 4 = &minus;5'],
+      ['', 'run = 2 &minus; (&minus;3) = 5'],
+      ['', 'm = &minus;5 &divide; 5'],
+      ['Answer', 'm = <span class="boxed">&minus;1</span>'],
+    ],
+    flat: [
+      ['Given', 'A(&minus;2, 5), B(4, 5)'],
+      ['Method', 'm = rise &divide; run = (y&#8322; &minus; y&#8321;) &divide; (x&#8322; &minus; x&#8321;)'],
+      ['Working', 'rise = 5 &minus; 5 = 0'],
+      ['', 'run = 4 &minus; (&minus;2) = 6'],
+      ['', 'm = 0 &divide; 6 = 0'],
+      ['Answer', 'm = <span class="boxed">0</span> <small>flat beam</small>'],
+    ],
+    vert: [
+      ['Given', 'A(3, &minus;1), B(3, 4)'],
+      ['Method', 'm = rise &divide; run = (y&#8322; &minus; y&#8321;) &divide; (x&#8322; &minus; x&#8321;)'],
+      ['Working', 'rise = 4 &minus; (&minus;1) = 5'],
+      ['', 'run = 3 &minus; 3 = 0'],
+      ['', 'm = 5 &divide; 0 &nbsp;can&rsquo;t be worked out'],
+      ['Answer', 'm is <span class="boxed">undefined</span> <small>vertical beam</small>'],
+    ],
+  };
+  function paint(key) {
+    const rows = head.concat(EX[key]);
+    $('ex').innerHTML = rows.map((r, i) =>
+      '<div class="row"><span class="lab">' + r[0] + '</span><span class="hand' + (i === 0 ? ' title' : '') + '">' + r[1] + '</span></div>').join('');
+    document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.ex === key)));
+    $('ex').setAttribute('aria-labelledby', 'tab-' + key);
+  }
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => paint(b.dataset.ex)));
+  paint('graph');
+})();
+</script>
+</body>
+</html>

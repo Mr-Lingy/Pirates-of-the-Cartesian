@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Targeting Coordinates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <a class="btn small ghost" href="index.html">All modules</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Manual sections 2.1 and 2.2 &middot; Targeting officer training</div>
+    <h1>Targeting coordinates</h1>
+    <p class="lede">Every enemy ship sits at one point on the grid. Learn to read where a ship is, and to fire at a position you are given.</p>
+    <div class="li-box">
+      <div><b>Learning intention</b>What is a Cartesian plane?</div>
+      <div><b>Success criteria</b>I can read and plot coordinates on a Cartesian plane.</div>
+    </div>
+  </section>
+
+  <ol class="stepper" aria-label="Module progress">
+    <li id="st-brief" aria-current="step"><span class="k">1</span><span class="t">Briefing</span></li>
+    <li id="st-mission"><span class="k">2</span><span class="t">Missions</span></li>
+    <li id="st-debrief"><span class="k">3</span><span class="t">Debrief</span></li>
+  </ol>
+
+  <!-- 1. BRIEFING -->
+  <section id="view-brief" class="stack">
+    <div class="two">
+      <div class="stack">
+        <div class="panel">
+          <h2>The Cartesian plane</h2>
+          <p>In Battleships you call positions like G3 or A5. Mathematicians also use a grid, but they give each position as a <b>pair of numbers</b>. The grid is called a Cartesian plane.</p>
+          <div class="chart" style="margin:14px 0"><svg id="diagram" role="img" aria-label="A Cartesian plane with the x-axis, y-axis and origin labelled, and the point (2, 4) marked"></svg></div>
+          <p>The <b>x-axis</b> runs across and the <b>y-axis</b> runs up and down. They cross at the <b>origin</b>. Each axis is a number line, so every point needs two values, one from each. Positive x is to the right and positive y is up. Negative x is to the left and negative y is down. A point&rsquo;s position is its <b>coordinate</b>, written (x, y).</p>
+        </div>
+
+        <div class="panel emph">
+          <div class="eyebrow" style="color:var(--laser)">The rule that matters most</div>
+          <h2 style="margin-top:8px">x first, then y. Always start at the origin.</h2>
+          <p>x comes first because it comes first in the alphabet. Swapping them sends your shot to the wrong ship.</p>
+          <ol class="steps3">
+            <li><span class="n">1</span><span><b>Start at the origin</b>, (0, 0).</span></li>
+            <li><span class="n">2</span><span><b>Move across for x.</b> Right is positive, left is negative.</span></li>
+            <li><span class="n">3</span><span><b>Move up or down for y.</b> Up is positive, down is negative.</span></li>
+          </ol>
+          <p>A point on an axis has a 0 in it. (4, 0) is on the x-axis because it hasn&rsquo;t moved up or down. (0, &minus;3) is on the y-axis because it hasn&rsquo;t moved across.</p>
+          <div class="solution">
+            <h3>Worked example: read ship A in the diagram</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">Ship A on the grid</span></li>
+              <li><span class="lbl">Working</span><span class="tx">x = 2 (2 right), y = 4 (4 up)</span></li>
+              <li><span class="lbl">Answer</span><span class="tx"><b>A(2, 4)</b></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="paper">
+          <h3>Your paper uses three lines</h3>
+          <p>Write <b>Given, Working, Answer</b> for every mission, like the example above. There is no Method line yet, because there is no formula to choose. It comes back in the next modules. For the plotting missions, also sketch a set of axes (or use a <a href="grids.html">printable grid</a>) and mark each target with its number. Write the <b>mission code</b> at the top of your page.</p>
+          <p style="margin-top:8px"><a href="how-to.html">See the full set-out guide</a></p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div>
+          <h2>Calibrate the radar</h2>
+          <p class="muted">Drag the ship (or select it and use the arrow keys). The dashed lines show where it meets each axis.</p>
+        </div>
+        <div class="chart"><svg id="sbsvg" role="img" aria-label="Practice grid with one ship you can move"></svg></div>
+        <div class="readout" id="sb-readout" aria-live="polite"></div>
+        <div>
+          <h3>Try to find&hellip;</h3>
+          <div class="chips" id="sb-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="warmup">
+      <div class="eyebrow">Warm-up &middot; call the shot</div>
+      <h2 style="margin:8px 0 14px">Read a ship&rsquo;s coordinates</h2>
+      <div class="two">
+        <div class="chart"><svg id="wusvg" role="img" aria-label="Grid with one ship marked A"></svg></div>
+        <div class="stack">
+          <p>Work out the coordinates of ship A. Set out <b>Given, Working, Answer</b> on scrap paper first, then type your answer like <span class="kbd">(3, -2)</span>.</p>
+          <form class="answer-form" id="wu-form" novalidate>
+            <div class="fire-row">
+              <div class="field"><label for="wu-ans">Coordinates of A</label>
+                <input id="wu-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(x, y)"></div>
+              <button class="btn primary" type="submit" style="align-self:flex-end">Check</button>
+              <button class="btn ghost" type="button" id="wu-new" style="align-self:flex-end">New point</button>
+            </div>
+          </form>
+          <div id="wu-fb" role="status" aria-live="polite"></div>
+          <div id="wu-sol"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Begin your missions</h2>
+      <div id="resume" hidden class="paper" style="margin-bottom:16px"></div>
+      <form class="start" id="start-form">
+        <button class="btn primary" type="submit">Begin 8 missions</button>
+      </form>
+      <p class="muted" id="seed-help" style="margin-top:10px">Four missions ask you to read coordinates and four ask you to plot them. Your questions are chosen for you at random when you begin. Write the code shown at the top of the missions at the top of your page.</p>
+    </div>
+  </section>
+
+  <!-- 2. MISSIONS -->
+  <section id="view-mission" hidden>
+    <div class="nav-q" id="nav-q" role="group" aria-label="Missions"></div>
+    <div class="mission">
+      <div id="figure"></div>
+      <div class="panel" id="console"></div>
+    </div>
+  </section>
+
+  <!-- 3. DEBRIEF -->
+  <section id="view-debrief" hidden class="stack">
+    <div class="panel">
+      <h2>Debrief</h2>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap"><table id="result-table"></table></div>
+    </div>
+    <div class="panel stack">
+      <h2>Your log code</h2>
+      <code class="logcode" id="logcode"></code>
+      <div class="paper">
+        <h3>Hand in</h3>
+        <p>Write this code on your working page and show your teacher. If you needed a new version of a mission, make sure the working for the new version is on your paper too. The code also tells your teacher how you went on each mission.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="button" id="copylog">Copy code</button>
+        <button class="btn" type="button" id="backto">Back to missions</button>
+        <button class="btn primary" type="button" id="again">Start a new set</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian &middot; Linear equations</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/coordinates-core.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/coordinates.js"></script>
+</body>
+</html>

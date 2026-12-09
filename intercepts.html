@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossing the Axes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <a class="btn small ghost" href="index.html">All modules</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Manual sections 2.4 &middot; Targeting officer training</div>
+    <h1>Crossing the axes</h1>
+    <p class="lede">Every beam that isn&rsquo;t flat crosses the x-axis, and every beam that isn&rsquo;t vertical crosses the y-axis. Find those crossing points by calculation, then fire your answers from this screen.</p>
+    <div class="li-box">
+      <div><b>Learning intention</b>What are the x and y-intercepts? How can I calculate them?</div>
+      <div><b>Success criteria</b>I can identify the x and y-intercepts from a graph. I can calculate the x and y-intercepts of a linear equation.</div>
+    </div>
+  </section>
+
+  <ol class="stepper" aria-label="Module progress">
+    <li id="st-brief" aria-current="step"><span class="k">1</span><span class="t">Briefing</span></li>
+    <li id="st-mission"><span class="k">2</span><span class="t">Missions</span></li>
+    <li id="st-debrief"><span class="k">3</span><span class="t">Debrief</span></li>
+  </ol>
+
+  <!-- 1. BRIEFING -->
+  <section id="view-brief" class="stack">
+    <div class="two">
+      <div class="stack">
+        <div class="panel">
+          <h2>Two crossing points</h2>
+          <p>An <b>intercept</b> is a point where the line crosses an axis. Each is written as a point <b>(x, y)</b>.</p>
+          <div class="mc-split" style="margin-top:12px">
+            <div><b class="m">y-intercept</b><br>Crosses the <b>y-axis</b>. It hasn&rsquo;t moved across, so <b>x = 0</b>. It looks like (0, &hellip;).</div>
+            <div><b class="c">x-intercept</b><br>Crosses the <b>x-axis</b>. It hasn&rsquo;t moved up or down, so <b>y = 0</b>. It looks like (&hellip;, 0).</div>
+          </div>
+          <p style="margin-top:12px">For y = mx + c, the y-intercept is (0, c). You saw this in the gradient module.</p>
+        </div>
+
+        <div class="panel emph">
+          <div class="eyebrow" style="color:var(--laser)">The skill that matters most</div>
+          <h2 style="margin-top:8px">Calculate it. Don&rsquo;t read it off the graph.</h2>
+          <p>Missions 1 and 2 let you read the crossing from a graph. After that the camera is offline. An intercept is not always on a grid line (it can be a fraction), so only a calculation is exact.</p>
+          <ol class="steps3">
+            <li><span class="n">1</span><span><b>Decide which variable is zero.</b> y-intercept: x = 0. x-intercept: y = 0.</span></li>
+            <li><span class="n">2</span><span><b>Substitute</b> that zero into the equation.</span></li>
+            <li><span class="n">3</span><span><b>Solve</b> for the other variable, then write the point, with the zero in the correct place.</span></li>
+          </ol>
+          <div class="solution">
+            <h3>Worked example: the y-intercept of y = 2x &minus; 6</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">y = 2x &minus; 6</span></li>
+              <li><span class="lbl">Method</span><span class="tx">The y-intercept is on the y-axis, so x = 0. Substitute x = 0</span></li>
+              <li><span class="lbl">Working</span><span class="tx">x = 0: y = 2 &times; 0 &minus; 6 = <b>&minus;6</b></span></li>
+              <li><span class="lbl">Answer</span><span class="tx">y-intercept <b>(0, &minus;6)</b></span></li>
+            </ol>
+          </div>
+          <div class="solution">
+            <h3>Worked example: the x-intercept of y = 2x &minus; 6</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">y = 2x &minus; 6</span></li>
+              <li><span class="lbl">Method</span><span class="tx">The x-intercept is on the x-axis, so y = 0. Substitute y = 0 and solve for x</span></li>
+              <li><span class="lbl">Working</span><span class="tx">y = 0: 0 = 2x &minus; 6</span></li>
+              <li><span class="lbl"></span><span class="tx">0 <span class="op">+ 6</span> = 2x &minus; 6 <span class="op">+ 6</span> (add 6 to both sides)</span></li>
+              <li><span class="lbl"></span><span class="tx">6 = 2x</span></li>
+              <li><span class="lbl"></span><span class="tx">6 <span class="op">&divide; 2</span> = 2x <span class="op">&divide; 2</span> (divide both sides by 2)</span></li>
+              <li><span class="lbl"></span><span class="tx">x = <b>3</b></span></li>
+              <li><span class="lbl">Answer</span><span class="tx">x-intercept <b>(3, 0)</b></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="paper">
+          <h3>Three lines, then four</h3>
+          <p>Missions 1 and 2 are reading from a graph, so write <b>Given, Working, Answer</b>. Missions 3 to 8 calculate, so write all four: <b>Given, Method, Working, Answer</b>, like the examples above. Write the <b>mission code</b> at the top of your page.</p>
+          <p style="margin-top:8px"><a href="how-to.html">See the full set-out guide</a></p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div>
+          <h2>Find the crossings</h2>
+          <p class="muted">Change m and c. The red marks show both intercepts, and the readout shows the calculation behind each one.</p>
+        </div>
+        <div class="chart"><svg id="sbsvg" role="img" aria-label="Practice grid showing a line and its intercepts"></svg></div>
+        <div class="actions" style="margin:0;gap:10px;flex-wrap:wrap">
+          <span class="mono" style="align-self:center">m = <b id="sb-m">2</b></span>
+          <button class="btn small" type="button" data-adj="m:-1" aria-label="Decrease m">m &minus;</button>
+          <button class="btn small" type="button" data-adj="m:1" aria-label="Increase m">m +</button>
+          <span class="mono" style="align-self:center;margin-left:8px">c = <b id="sb-c">-4</b></span>
+          <button class="btn small" type="button" data-adj="c:-1" aria-label="Decrease c">c &minus;</button>
+          <button class="btn small" type="button" data-adj="c:1" aria-label="Increase c">c +</button>
+        </div>
+        <div class="readout" id="sb-readout" aria-live="polite"></div>
+        <div>
+          <h3>Try to make&hellip;</h3>
+          <div class="chips" id="sb-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel stack" id="algebra">
+      <div>
+        <div class="eyebrow">Guided practice &middot; algebra</div>
+        <h2 style="margin:8px 0 6px">Find the x-intercept with algebra</h2>
+        <p class="muted">Put <b>y = 0</b> into the beam equation, then use the balance to get x on its own, like in Decoding the signal. Whatever you do to one side, do to the other. Finish by writing the point.</p>
+      </div>
+      <div class="rulebox"><div class="cap">Beam equation</div><div class="eq" id="al-beam"></div></div>
+      <div class="rulebox"><div class="cap">With y = 0</div><div class="eq" id="al-eq" aria-live="polite"></div></div>
+      <form id="al-form" class="start" style="align-items:flex-end" novalidate>
+        <div class="field" style="flex:0 1 160px"><label for="al-op">Do this to both sides</label>
+          <select id="al-op" style="width:100%;font:600 16px var(--f-body);padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);min-height:52px"><option value="sub">Subtract</option><option value="add">Add</option><option value="div">Divide by</option><option value="mul">Multiply by</option></select></div>
+        <div class="field" style="flex:0 1 110px"><label for="al-amt">Amount</label><input id="al-amt" type="text" autocomplete="off" spellcheck="false" placeholder="5 or 2x" style="letter-spacing:0"></div>
+        <button class="btn primary" type="submit" id="al-apply">Apply</button>
+      </form>
+      <div id="al-msg" class="muted" role="status" aria-live="polite" style="min-height:1.4em"></div>
+      <form id="al-pt" class="answer-form" novalidate hidden>
+        <div class="fire-row">
+          <div class="field"><label for="al-ptin">Now write the x-intercept as a point</label><input id="al-ptin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(3, 0)"></div>
+          <button class="btn primary" type="submit" style="align-self:flex-end">Check</button>
+        </div>
+      </form>
+      <div id="al-fb" role="status" aria-live="polite"></div>
+      <div class="solution"><h3>Finding the x-intercept</h3><ol id="al-hist"></ol></div>
+      <div class="actions" style="margin:0;gap:10px;flex-wrap:wrap">
+        <button class="btn small" type="button" id="al-reset">Start again</button>
+        <button class="btn small ghost" type="button" id="al-new">New beam</button>
+      </div>
+    </div>
+
+    <div class="panel" id="warmup">
+      <div class="eyebrow">Warm-up &middot; no graph</div>
+      <h2 style="margin:8px 0 14px">Calculate both intercepts</h2>
+      <div class="two">
+        <div class="radar-off" id="wu-radar" style="min-height:0"></div>
+        <div class="stack">
+          <p>Set out <b>Given, Method, Working, Answer</b> on scrap paper first. Then type both points, like <span class="kbd">(0, 2)</span> and <span class="kbd">(-2/3, 0)</span>.</p>
+          <form class="answer-form" id="wu-form" novalidate>
+            <div class="multi">
+              <div class="field"><label for="wu-y">y-intercept</label><input id="wu-y" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(0, 2)"></div>
+              <div class="field"><label for="wu-x">x-intercept</label><input id="wu-x" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(-2/3, 0)"></div>
+            </div>
+            <div class="fire-row" style="margin-top:10px">
+              <button class="btn primary" type="submit">Check</button>
+              <button class="btn ghost" type="button" id="wu-new">New equation</button>
+            </div>
+          </form>
+          <div id="wu-fb" role="status" aria-live="polite"></div>
+          <div id="wu-sol"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Begin your missions</h2>
+      <div id="resume" hidden class="paper" style="margin-bottom:16px"></div>
+      <form class="start" id="start-form">
+        <button class="btn primary" type="submit">Begin 8 missions</button>
+      </form>
+      <p class="muted" id="seed-help" style="margin-top:10px">Your questions are chosen for you at random when you begin. Write the code shown at the top of the missions at the top of your page.</p>
+    </div>
+  </section>
+
+  <!-- 2. MISSIONS -->
+  <section id="view-mission" hidden>
+    <div class="nav-q" id="nav-q" role="group" aria-label="Missions"></div>
+    <div class="mission">
+      <div id="figure"></div>
+      <div class="panel" id="console"></div>
+    </div>
+  </section>
+
+  <!-- 3. DEBRIEF -->
+  <section id="view-debrief" hidden class="stack">
+    <div class="panel">
+      <h2>Debrief</h2>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap"><table id="result-table"></table></div>
+    </div>
+    <div class="panel stack">
+      <h2>Your log code</h2>
+      <code class="logcode" id="logcode"></code>
+      <div class="paper">
+        <h3>Hand in</h3>
+        <p>Write this code on your working page and show your teacher. If you needed a new version of a mission, make sure the working for the new version is on your paper too. The code also tells your teacher how you went on each mission.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="button" id="copylog">Copy code</button>
+        <button class="btn" type="button" id="backto">Back to missions</button>
+        <button class="btn primary" type="button" id="again">Start a new set</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian &middot; Linear equations</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/intercepts-core.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/intercepts.js"></script>
+</body>
+</html>

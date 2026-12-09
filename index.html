@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pirates of the Cartesian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <a class="btn small ghost" href="grids.html">Grid sheets</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Year 9 XSPAND &middot; Targeting officer training</div>
+    <h1>Pirates of the<br>Cartesian</h1>
+    <p class="lede">Linear equations, one fleet at a time. Each module gives you practice questions on screen. You show your working in your training manual, because that is what your teacher marks.</p>
+  </section>
+
+  <div class="paper" style="margin-bottom:26px;max-width:760px">
+    <h3>How every module works &middot; <a href="how-to.html">full guide</a></h3>
+    <ol class="checklist">
+      <li><span class="n">1</span><span>Read the briefing and try the practice grid.</span></li>
+      <li><span class="n">2</span><span>Write your working on paper in the set-out (Given, Working, Answer early on, plus Method once you choose a formula), under your mission code.</span></li>
+      <li><span class="n">3</span><span>Type your answer to fire. You get three shots, with a hint after each miss. After three misses you get a worked example and a new version to try.</span></li>
+      <li><span class="n">4</span><span>Copy your log code onto your paper and hand the manual in.</span></li>
+    </ol>
+  </div>
+
+  <h2 class="eyebrow" style="margin-bottom:12px">Modules, in manual order</h2>
+  <ul class="modules">
+    <li class="mod live"><span class="sec">2.1 &ndash; 2.2</span><h3>Targeting coordinates</h3><p>Read and plot coordinates on the Cartesian plane, including points on the axes.</p><a class="btn small" href="coordinates.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.3</span><h3>Laser alignment</h3><p>Gradient from a graph and from two points, including zero and undefined gradient.</p><a class="btn small" href="gradient.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.4</span><h3>Crossing the axes (intercepts)</h3><p>Find where a beam crosses the y-axis and the x-axis, by reading and by calculating.</p><a class="btn small" href="intercepts.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.5 &ndash; 2.6</span><h3>Convoy patterns and y = mx + c</h3><p>Tables of values, substituting into a rule, and finding the rule behind a pattern.</p><a class="btn small" href="patterns.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.7</span><h3>Decoding the signal (transposing)</h3><p>Solve equations, then rearrange a linear equation into y = mx + c.</p><a class="btn small" href="transposing.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.8</span><h3>Meeting point (midpoints)</h3><p>Find the point halfway between two ships, and work back to a missing end.</p><a class="btn small" href="midpoints.html" style="justify-self:start">Open module</a></li>
+    <li class="mod live"><span class="sec">2.9</span><h3>Range finder (distance)</h3><p>Use Pythagoras&rsquo; theorem to measure between two points, as a whole number, a surd or a decimal.</p><a class="btn small" href="distance.html" style="justify-self:start">Open module</a></li>
+  </ul>
+
+  <footer class="footer">
+    <span>St Peter&rsquo;s College &middot; Year 9 XSPAND</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="grids.html">Grid sheets</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>window.POTC.initTheme(document.getElementById('theme'));</script>
+
+</body></html>

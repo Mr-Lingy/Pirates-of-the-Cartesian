@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Decoding the Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <a class="btn small ghost" href="index.html">All modules</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Manual section 2.7 &middot; Targeting officer training</div>
+    <h1>Decoding the signal</h1>
+    <p class="lede">Some beam equations arrive garbled, with y buried inside the equation. Rearrange them on paper until they are in the form y = mx + c, then fire your answer from this screen.</p>
+    <div class="li-box">
+      <div><b>Learning intention</b>Transposing formulae.</div>
+      <div><b>Success criteria</b>I can rearrange a linear equation into the form y = mx + c.</div>
+    </div>
+  </section>
+
+  <ol class="stepper" aria-label="Module progress">
+    <li id="st-brief" aria-current="step"><span class="k">1</span><span class="t">Briefing</span></li>
+    <li id="st-mission"><span class="k">2</span><span class="t">Missions</span></li>
+    <li id="st-debrief"><span class="k">3</span><span class="t">Debrief</span></li>
+  </ol>
+
+  <!-- 1. BRIEFING -->
+  <section id="view-brief" class="stack">
+    <div class="two">
+      <div class="stack">
+        <div class="panel">
+          <h2>Keep it balanced</h2>
+          <p>An equation is a balance. <b>Whatever you do to one side, you must do to the other.</b> To get a letter on its own, undo what has been done to it, in the <b>reverse</b> of the usual BODMAS order: undo adding and subtracting first, then multiplying and dividing.</p>
+          <div class="mc-split" style="margin-top:12px">
+            <div><b class="m">Solving</b><br>One letter, one answer. 3x + 5 = 20 gives x = 5.</div>
+            <div><b class="c">Rearranging</b><br>Two letters, so you can&rsquo;t get a number. Get y on its own: y = an expression in x.</div>
+          </div>
+        </div>
+
+        <div class="panel emph">
+          <div class="eyebrow" style="color:var(--laser)">The skill that matters most</div>
+          <h2 style="margin-top:8px">One step per line, and check it.</h2>
+          <p>Write each move on its own line and say what you did (<i>subtract 5 from both sides</i>). That is what earns the marks. When you solve for a number, check by putting it back into the original equation.</p>
+          <ol class="steps3">
+            <li><span class="n">1</span><span><b>Expand brackets</b> (multiply everything inside) and collect like terms.</span></li>
+            <li><span class="n">2</span><span><b>Add or subtract</b> to get the letter terms on one side and the numbers on the other.</span></li>
+            <li><span class="n">3</span><span><b>Divide</b> both sides (or every term) by the number in front of the letter.</span></li>
+          </ol>
+          <div class="solution">
+            <h3>Worked example: solve 3x + 5 = 2x + 11</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">3x + 5 = 2x + 11 (solve for x)</span></li>
+              <li><span class="lbl">Method</span><span class="tx">Do the same to both sides, undoing operations in reverse BODMAS order</span></li>
+              <li><span class="lbl">Working</span><span class="tx">3x + 5 <span class="op">&minus; 2x</span> = 2x + 11 <span class="op">&minus; 2x</span> (subtract 2x from both sides)</span></li>
+              <li><span class="lbl"></span><span class="tx">x + 5 = 11</span></li>
+              <li><span class="lbl"></span><span class="tx">x + 5 <span class="op">&minus; 5</span> = 11 <span class="op">&minus; 5</span> (subtract 5 from both sides)</span></li>
+              <li><span class="lbl"></span><span class="tx">x = 6</span></li>
+              <li><span class="lbl"></span><span class="tx">Check: left = 3 &times; 6 + 5 = 23, right = 2 &times; 6 + 11 = 23 &#10003;</span></li>
+              <li><span class="lbl">Answer</span><span class="tx">x = <b>6</b></span></li>
+            </ol>
+          </div>
+          <div class="solution">
+            <h3>Worked example: make y the subject of 2y &minus; 6x = 8</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">2y &minus; 6x = 8</span></li>
+              <li><span class="lbl">Method</span><span class="tx">Get y on its own. Move terms across (their signs change), then divide <b>every</b> term by the number in front of y</span></li>
+              <li><span class="lbl">Working</span><span class="tx">2y &minus; 6x <span class="op">+ 6x</span> = 8 <span class="op">+ 6x</span> (add 6x to both sides)</span></li>
+              <li><span class="lbl"></span><span class="tx">2y = 8 + 6x</span></li>
+              <li><span class="lbl"></span><span class="tx">2y <span class="op">&divide; 2</span> = (8 + 6x) <span class="op">&divide; 2</span> (divide every term by 2)</span></li>
+              <li><span class="lbl"></span><span class="tx">y = 4 + 3x</span></li>
+              <li><span class="lbl"></span><span class="tx">y = 3x + 4 (write the x-term first)</span></li>
+              <li><span class="lbl">Answer</span><span class="tx"><b>y = 3x + 4</b> (m = 3, c = 4)</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="paper">
+          <h3>Your paper uses four lines</h3>
+          <p>Every mission is <b>Given, Method, Working, Answer</b>, like the examples above. Put each step of the Working on its own line and say what you did. Write the <b>mission code</b> at the top of your page. Missions 1 to 4 solve for a number, and missions 5 to 8 rearrange into y = mx + c.</p>
+          <p style="margin-top:8px"><a href="how-to.html">See the full set-out guide</a></p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div>
+          <h2>The balance</h2>
+          <p class="muted">Pick an operation and an amount (a number like <b>5</b> or an x-term like <b>2x</b>). It is applied to <b>both</b> sides. Get x on its own.</p>
+        </div>
+        <div class="rulebox"><div class="cap">Equation</div><div class="eq" id="sb-eq" aria-live="polite"></div></div>
+        <form id="sb-form" class="start" style="align-items:flex-end" novalidate>
+          <div class="field" style="flex:0 1 160px"><label for="sb-op">Do this to both sides</label>
+            <select id="sb-op" style="width:100%;font:600 16px var(--f-body);padding:12px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);min-height:52px"><option value="sub">Subtract</option><option value="add">Add</option><option value="div">Divide by</option><option value="mul">Multiply by</option></select></div>
+          <div class="field" style="flex:0 1 110px"><label for="sb-amt">Amount</label><input id="sb-amt" type="text" autocomplete="off" spellcheck="false" placeholder="5 or 2x" style="letter-spacing:0"></div>
+          <button class="btn primary" type="submit" id="sb-apply">Apply</button>
+        </form>
+        <div id="sb-msg" class="muted" role="status" aria-live="polite" style="min-height:1.4em"></div>
+        <div id="sb-done" class="feedback hit" hidden></div>
+        <div class="solution"><h3>Balancing the equation</h3><ol id="sb-hist"></ol></div>
+        <div class="actions" style="margin:0;gap:10px;flex-wrap:wrap">
+          <button class="btn small" type="button" id="sb-reset">Start again</button>
+          <button class="btn small ghost" type="button" id="sb-new">New equation</button>
+        </div>
+        <div>
+          <h3>Try to&hellip;</h3>
+          <div class="chips" id="sb-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="warmup">
+      <div class="eyebrow">Warm-up</div>
+      <h2 style="margin:8px 0 14px">Solve it on paper</h2>
+      <div class="two">
+        <div class="radar-off" id="wu-radar" style="min-height:0"></div>
+        <div class="stack">
+          <p>Set out <b>Given, Method, Working, Answer</b> on scrap paper first, one step per line. Then type the value of x.</p>
+          <form class="answer-form" id="wu-form" novalidate>
+            <div class="fire-row">
+              <div class="field"><label for="wu-ans">x =</label>
+                <input id="wu-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. -3"></div>
+              <button class="btn primary" type="submit" style="align-self:flex-end">Check</button>
+              <button class="btn ghost" type="button" id="wu-new" style="align-self:flex-end">New equation</button>
+            </div>
+          </form>
+          <div id="wu-fb" role="status" aria-live="polite"></div>
+          <div id="wu-sol"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Begin your missions</h2>
+      <div id="resume" hidden class="paper" style="margin-bottom:16px"></div>
+      <form class="start" id="start-form">
+        <button class="btn primary" type="submit">Begin 8 missions</button>
+      </form>
+      <p class="muted" id="seed-help" style="margin-top:10px">Your questions are chosen for you at random when you begin. Write the code shown at the top of the missions at the top of your page.</p>
+    </div>
+  </section>
+
+  <!-- 2. MISSIONS -->
+  <section id="view-mission" hidden>
+    <div class="nav-q" id="nav-q" role="group" aria-label="Missions"></div>
+    <div class="mission">
+      <div id="figure"></div>
+      <div class="panel" id="console"></div>
+    </div>
+  </section>
+
+  <!-- 3. DEBRIEF -->
+  <section id="view-debrief" hidden class="stack">
+    <div class="panel">
+      <h2>Debrief</h2>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap"><table id="result-table"></table></div>
+    </div>
+    <div class="panel stack">
+      <h2>Your log code</h2>
+      <code class="logcode" id="logcode"></code>
+      <div class="paper">
+        <h3>Hand in</h3>
+        <p>Write this code on your working page and show your teacher. If you needed a new version of a mission, make sure the working for the new version is on your paper too. The code also tells your teacher how you went on each mission.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="button" id="copylog">Copy code</button>
+        <button class="btn" type="button" id="backto">Back to missions</button>
+        <button class="btn primary" type="button" id="again">Start a new set</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian &middot; Linear equations</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/transposing-core.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/transposing.js"></script>
+</body>
+</html>

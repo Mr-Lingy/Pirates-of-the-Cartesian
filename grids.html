@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Printable Grids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .paper-sheet { background: #fff; color: #000; border: 1px solid var(--line); box-shadow: var(--shadow); width: 100%; max-width: 210mm; margin: 0 auto 18px; padding: 10mm; font-family: var(--f-body); }
+  .pg-head { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; font-size: 13px; margin-bottom: 6mm; }
+  .pg-head .ln { flex: 1 1 120px; border-bottom: 1px solid #000; padding-bottom: 1px; min-height: 18px; }
+  .pg-head .ln.short { flex: 0 1 90px; }
+  .gridwrap { display: grid; gap: 6mm; justify-items: center; }
+  .gridwrap.n1 { grid-template-columns: 1fr; }
+  .gridwrap.n2 { grid-template-columns: 1fr; }
+  .gridwrap.n4 { grid-template-columns: 1fr 1fr; }
+  .gcell { width: 100%; }
+  .gcell .tag { font-size: 12px; display: flex; gap: 8px; align-items: flex-end; margin-bottom: 1mm; }
+  .gcell .tag .ln { flex: 1; border-bottom: 1px solid #000; min-height: 14px; }
+  .gcell svg { width: 100%; height: auto; display: block; }
+  .n1 .gcell { max-width: 175mm; } .n2 .gcell { max-width: 118mm; } .n4 .gcell { max-width: 88mm; }
+  .controls { display: grid; gap: 14px; }
+  .opt { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opt label.pick { display: inline-flex; gap: 8px; align-items: center; padding: 9px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; font-weight: 600; min-height: 44px; }
+  .opt input:checked + span { color: var(--accent); }
+  .opt label.pick:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    html, body { background: #fff !important; padding: 0 !important; }
+    .no-print { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .paper-sheet { border: 0; box-shadow: none; margin: 0; padding: 0; max-width: none; break-after: page; page-break-after: always; }
+    .paper-sheet:last-child { break-after: auto; page-break-after: auto; }
+    svg * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar no-print">
+    <a class="brand" href="index.html">Pirates of the Cartesian</a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero no-print">
+    <div class="eyebrow">Printable resources</div>
+    <h1>Grid sheets</h1>
+    <p class="lede">Squared axes from &minus;7 to 7, the same size as the grid on screen. Use them for plotting missions, or any time you need to sketch a line.</p>
+  </section>
+
+  <div class="stack no-print">
+    <div class="panel controls">
+      <div>
+        <h3 style="margin-bottom:8px">Grids per page</h3>
+        <div class="opt" role="radiogroup" aria-label="Grids per page">
+          <label class="pick"><input type="radio" name="per" value="1" checked><span>1 large</span></label>
+          <label class="pick"><input type="radio" name="per" value="2"><span>2 medium</span></label>
+          <label class="pick"><input type="radio" name="per" value="4"><span>4 small</span></label>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px">Labels</h3>
+        <div class="opt">
+          <label class="pick"><input type="checkbox" id="o-nums" checked><span>Number the axes</span></label>
+          <label class="pick"><input type="checkbox" id="o-head" checked><span>Name and date line</span></label>
+          <label class="pick"><input type="checkbox" id="o-tag" checked><span>Mission line on each grid</span></label>
+        </div>
+      </div>
+      <div class="field" style="max-width:160px"><label for="pages">Pages</label><input id="pages" type="number" min="1" max="10" value="1" style="letter-spacing:0"></div>
+      <div class="paper">
+        <h3>To print</h3>
+        <p>Use your browser&rsquo;s print command (<span class="kbd">Ctrl</span>+<span class="kbd">P</span> on PC, <span class="kbd">&#8984;</span>+<span class="kbd">P</span> on Mac) and choose A4, scale 100%. Only the sheets print. If printing from inside a preview pane does nothing, open the site in its own browser tab first.</p>
+      </div>
+    </div>
+    <h2 class="eyebrow" style="margin:6px 0 0">Preview</h2>
+  </div>
+
+  <div id="sheets" aria-label="Preview of printable sheets"></div>
+
+  <footer class="footer no-print">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const P = window.POTC, $ = (id) => document.getElementById(id);
+  P.initTheme($('theme'));
+  const R = 7, PAD = 0.9;
+
+  function gridSVG(nums) {
+    const lo = -R - PAD, W = 2 * (R + PAD);
+    const ln = [];
+    for (let i = -R; i <= R; i++) {
+      if (i === 0) continue;
+      const maj = i % 5 === 0;
+      const c = maj ? '#6b6b6b' : '#a6a6a6', w = maj ? 0.045 : 0.03;
+      ln.push(`<line x1="${i}" y1="${-R}" x2="${i}" y2="${R}" stroke="${c}" stroke-width="${w}"/>`);
+      ln.push(`<line x1="${-R}" y1="${i}" x2="${R}" y2="${i}" stroke="${c}" stroke-width="${w}"/>`);
+    }
+    // border of the grid
+    const box = `<rect x="${-R}" y="${-R}" width="${2 * R}" height="${2 * R}" fill="none" stroke="#6b6b6b" stroke-width="0.04"/>`;
+    const ax = `<g stroke="#000" stroke-width="0.09" fill="none"><line x1="${-R - 0.6}" y1="0" x2="${R + 0.6}" y2="0"/><line x1="0" y1="${R + 0.6}" x2="0" y2="${-R - 0.6}"/></g>` +
+      `<path d="M${R + 0.75} 0 l-0.32 -0.2 v0.4 z M0 ${-R - 0.75} l-0.2 0.32 h0.4 z" fill="#000"/>` +
+      `<text x="${R + 0.55}" y="0.78" font-size="0.62" font-style="italic" font-family="serif" text-anchor="middle">x</text>` +
+      `<text x="0.55" y="${-R - 0.45}" font-size="0.62" font-style="italic" font-family="serif" text-anchor="middle">y</text>`;
+    let t = '';
+    // tick marks on axes
+    for (let i = -R; i <= R; i++) {
+      if (i === 0) continue;
+      t += `<line x1="${i}" y1="-0.12" x2="${i}" y2="0.12" stroke="#000" stroke-width="0.07"/><line x1="-0.12" y1="${-i}" x2="0.12" y2="${-i}" stroke="#000" stroke-width="0.07"/>`;
+      if (nums) {
+        t += `<text x="${i}" y="0.62" font-size="0.46" font-family="Arial, sans-serif" text-anchor="middle">${String(i).replace('-', '−')}</text>`;
+        t += `<text x="-0.2" y="${-i + 0.16}" font-size="0.46" font-family="Arial, sans-serif" text-anchor="end">${String(i).replace('-', '−')}</text>`;
+      }
+    }
+    if (nums) t += `<text x="-0.2" y="0.62" font-size="0.46" font-family="Arial, sans-serif" text-anchor="end">0</text>`;
+    return `<svg viewBox="${lo} ${lo} ${W} ${W}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blank coordinate grid from minus 7 to 7"><rect x="${lo}" y="${lo}" width="${W}" height="${W}" fill="#fff"/>${ln.join('')}${box}${ax}${t}</svg>`;
+  }
+
+  function render() {
+    const per = parseInt(document.querySelector('input[name=per]:checked').value, 10);
+    const nums = $('o-nums').checked, head = $('o-head').checked, tag = $('o-tag').checked;
+    const pages = Math.max(1, Math.min(10, parseInt($('pages').value, 10) || 1));
+    const svg = gridSVG(nums);
+    const cell = `<div class="gcell">${tag ? '<div class="tag">Mission <span class="ln" style="max-width:30mm"></span> Question <span class="ln" style="max-width:20mm"></span></div>' : ''}${svg}</div>`;
+    const headHTML = head ? '<div class="pg-head"><span>Name</span><span class="ln"></span><span>Class</span><span class="ln short"></span><span>Date</span><span class="ln short"></span><span>Code</span><span class="ln short"></span></div>' : '';
+    const page = `<div class="paper-sheet">${headHTML}<div class="gridwrap n${per}">${cell.repeat(per)}</div></div>`;
+    $('sheets').innerHTML = page.repeat(pages);
+  }
+  document.querySelectorAll('input[name=per], #o-nums, #o-head, #o-tag, #pages').forEach((e) => e.addEventListener('input', render));
+  render();
+})();
+</script>
+</body>
+</html>

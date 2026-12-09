@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meeting Point</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Patrick+Hand&family=Saira+Stencil+One&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Pirates of the Cartesian home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 1v9M16 22v9M1 16h9M22 16h9" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--laser)"/></svg>
+      Pirates of the Cartesian
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small ghost" href="how-to.html">How to use</a>
+    <a class="btn small ghost" href="index.html">All modules</a>
+    <button class="btn small ghost" id="theme" type="button" aria-pressed="false">Radar mode</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Manual section 2.8 &middot; Targeting officer training</div>
+    <h1>Meeting point</h1>
+    <p class="lede">Two ships will rendezvous halfway between their positions. Calculate the midpoint on paper, then fire your answers from this screen.</p>
+    <div class="li-box">
+      <div><b>Learning intention</b>How can I find the midpoint between 2 points on the Cartesian plane?</div>
+      <div><b>Success criteria</b>I can use the midpoint formula.</div>
+    </div>
+  </section>
+
+  <ol class="stepper" aria-label="Module progress">
+    <li id="st-brief" aria-current="step"><span class="k">1</span><span class="t">Briefing</span></li>
+    <li id="st-mission"><span class="k">2</span><span class="t">Missions</span></li>
+    <li id="st-debrief"><span class="k">3</span><span class="t">Debrief</span></li>
+  </ol>
+
+  <!-- 1. BRIEFING -->
+  <section id="view-brief" class="stack">
+    <div class="two">
+      <div class="stack">
+        <div class="panel">
+          <h2>The halfway point</h2>
+          <p>The midpoint of two points is the <b>average</b> of their x-values and the <b>average</b> of their y-values. Add the two x-values and halve. Add the two y-values and halve.</p>
+          <div class="formula" style="margin:14px 0" aria-label="midpoint formula">M = ( <span class="frac"><span class="num">x&#8321; + x&#8322;</span><span class="den">2</span></span> , <span class="frac"><span class="num">y&#8321; + y&#8322;</span><span class="den">2</span></span> )</div>
+          <p>The midpoint can have a half in it, like (2.5, 3). That is fine. Write it as a decimal or a fraction.</p>
+        </div>
+
+        <div class="panel emph">
+          <div class="eyebrow" style="color:var(--laser)">The skill that matters most</div>
+          <h2 style="margin-top:8px">Calculate it. Don&rsquo;t estimate from the graph.</h2>
+          <p>Even when you can see the ships, the marks are for the calculation. Put brackets round a negative when you add it, and always add <b>before</b> you halve.</p>
+          <ol class="steps3">
+            <li><span class="n">1</span><span><b>Write both points.</b> Call them A(x&#8321;, y&#8321;) and B(x&#8322;, y&#8322;).</span></li>
+            <li><span class="n">2</span><span><b>Find x.</b> Add the two x-values, then divide by 2.</span></li>
+            <li><span class="n">3</span><span><b>Find y.</b> Add the two y-values, then divide by 2. Write M(x, y).</span></li>
+          </ol>
+          <div class="solution">
+            <h3>Worked example: A(&minus;2, 5) and B(6, 1)</h3>
+            <ol>
+              <li><span class="lbl">Given</span><span class="tx">A(&minus;2, 5) and B(6, 1)</span></li>
+              <li><span class="lbl">Method</span><span class="tx">M = ((x&#8321; + x&#8322;) &divide; 2, (y&#8321; + y&#8322;) &divide; 2)</span></li>
+              <li><span class="lbl">Working</span><span class="tx">x = (&minus;2 + 6) &divide; 2 = 4 &divide; 2 = <b>2</b></span></li>
+              <li><span class="lbl"></span><span class="tx">y = (5 + 1) &divide; 2 = 6 &divide; 2 = <b>3</b></span></li>
+              <li><span class="lbl">Answer</span><span class="tx">M<b>(2, 3)</b></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="paper">
+          <h3>Your paper uses four lines</h3>
+          <p>Every mission is <b>Given, Method, Working, Answer</b>, like the example above. Write the formula in Method, then the x and y calculations on separate lines. Write the <b>mission code</b> at the top of your page.</p>
+          <p style="margin-top:8px"><a href="how-to.html">See the full set-out guide</a></p>
+        </div>
+      </div>
+
+      <div class="panel stack">
+        <div>
+          <h2>Find the meeting point</h2>
+          <p class="muted">Drag the ships (or select one and use the arrow keys). The marker M is always exactly halfway.</p>
+        </div>
+        <div class="chart"><svg id="sbsvg" role="img" aria-label="Practice grid with two ships and their midpoint"></svg></div>
+        <div class="readout" id="sb-readout" aria-live="polite"></div>
+        <div>
+          <h3>Try to make&hellip;</h3>
+          <div class="chips" id="sb-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="calc">
+      <div class="eyebrow">Need more help? Start here</div>
+      <h2 style="margin:8px 0 6px">Build the formula</h2>
+      <p class="muted" style="margin-bottom:14px">Drag each number from the coordinates into its box in the formula. (On a touch screen or keyboard, select a number, then select its box.) Then work down the calculation, one line at a time.</p>
+      <div class="two">
+        <div class="stack">
+          <div class="dd-coords" id="dd-coords" aria-label="Coordinates to drag from"></div>
+          <div class="dd-formula" id="dd-formula" aria-label="Midpoint formula with empty boxes"></div>
+          <div id="dd-msg" class="muted" role="status" aria-live="polite" style="min-height:1.4em"></div>
+          <form id="dd-form" class="answer-form" novalidate hidden>
+            <div class="fire-row">
+              <div class="field"><label for="dd-in" id="dd-label">Step</label>
+                <input id="dd-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="number"></div>
+              <button class="btn primary" type="submit" id="dd-check" style="align-self:flex-end">Check</button>
+            </div>
+          </form>
+          <div id="dd-fb" role="status" aria-live="polite"></div>
+        </div>
+        <div class="stack">
+          <div class="workbook" aria-label="Your working, written as it would be in your workbook">
+            <div class="wb-date"><span id="dd-date"></span></div>
+            <div class="wb-title"><span id="dd-title">Working</span></div>
+            <ol id="dd-list" class="wb-list"></ol>
+          </div>
+          <div class="actions" style="margin:0;gap:10px;flex-wrap:wrap">
+            <button class="btn small" type="button" id="dd-reset">Start again</button>
+            <button class="btn small ghost" type="button" id="dd-new">New pair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="warmup">
+      <div class="eyebrow">Warm-up &middot; camera offline</div>
+      <h2 style="margin:8px 0 14px">Calculate it from the coordinates alone</h2>
+      <div class="two">
+        <div class="radar-off" id="wu-radar" style="min-height:0"></div>
+        <div class="stack">
+          <p>Set out <b>Given, Method, Working, Answer</b> on scrap paper first. Then type the midpoint, like <span class="kbd">(2, -1.5)</span>.</p>
+          <form class="answer-form" id="wu-form" novalidate>
+            <div class="fire-row">
+              <div class="field"><label for="wu-ans">Midpoint</label>
+                <input id="wu-ans" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="(x, y)"></div>
+              <button class="btn primary" type="submit" style="align-self:flex-end">Check</button>
+              <button class="btn ghost" type="button" id="wu-new" style="align-self:flex-end">New pair</button>
+            </div>
+          </form>
+          <div id="wu-fb" role="status" aria-live="polite"></div>
+          <div id="wu-sol"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Begin your missions</h2>
+      <div id="resume" hidden class="paper" style="margin-bottom:16px"></div>
+      <form class="start" id="start-form">
+        <button class="btn primary" type="submit">Begin 8 missions</button>
+      </form>
+      <p class="muted" id="seed-help" style="margin-top:10px">Your questions are chosen for you at random when you begin. Write the code shown at the top of the missions at the top of your page.</p>
+    </div>
+  </section>
+
+  <!-- 2. MISSIONS -->
+  <section id="view-mission" hidden>
+    <div class="nav-q" id="nav-q" role="group" aria-label="Missions"></div>
+    <div class="mission">
+      <div id="figure"></div>
+      <div class="panel" id="console"></div>
+    </div>
+  </section>
+
+  <!-- 3. DEBRIEF -->
+  <section id="view-debrief" hidden class="stack">
+    <div class="panel">
+      <h2>Debrief</h2>
+      <div class="stats" id="stats"></div>
+      <div class="table-wrap"><table id="result-table"></table></div>
+    </div>
+    <div class="panel stack">
+      <h2>Your log code</h2>
+      <code class="logcode" id="logcode"></code>
+      <div class="paper">
+        <h3>Hand in</h3>
+        <p>Write this code on your working page and show your teacher. If you needed a new version of a mission, make sure the working for the new version is on your paper too. The code also tells your teacher how you went on each mission.</p>
+      </div>
+      <div class="actions" style="margin-top:0">
+        <button class="btn" type="button" id="copylog">Copy code</button>
+        <button class="btn" type="button" id="backto">Back to missions</button>
+        <button class="btn primary" type="button" id="again">Start a new set</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>Year 9 XSPAND &middot; Pirates of the Cartesian &middot; Linear equations</span>
+    <span><a href="how-to.html">How to use</a> &middot; <a href="teacher.html">Teacher tools</a></span>
+  </footer>
+</div>
+<script src="assets/common.js"></script>
+<script src="assets/midpoints-core.js"></script>
+<script src="assets/shell.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/scaffold.js"></script>
+<script src="assets/midpoints.js"></script>
+</body>
+</html>
